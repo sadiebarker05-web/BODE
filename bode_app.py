@@ -156,34 +156,34 @@ def _(mo):
             "-60 degrees": "-60 degrees",
             "0 degrees": "0 degrees",
         },
-        label="Q1. At the gain crossover frequency the phase is minus 120 degrees. What is the phase margin?",
+        label="Question 1. At the gain crossover frequency the phase is minus 120 degrees. What is the phase margin?",
     )
     q2 = mo.ui.radio(
         options={
             "pm_up": "Phase margin increases",
-            "pm_down": "Phase margin decreases — dead time adds phase lag but no magnitude change",
-            "mag_down": "Magnitude decreases, phase is unchanged",
+            "pm_down": "Phase margin decreases",
+            "mag_down": "Magnitude decreases, and the phase is unchanged",
             "nothing": "Nothing changes",
         },
-        label="Q2. You increase the dead time in a first-order plus dead time process. What happens?",
+        label="Question 2. You increase the dead time in a first-order plus dead time process. What happens?",
     )
     q3 = mo.ui.radio(
         options={
             "gm_def": "How much the gain can increase, in decibels, before the loop goes unstable, measured at the phase crossover frequency",
-            "pm_def": "That is the phase margin, not the gain margin",
-            "k_def": "The steady-state gain",
+            "pm_def": "How much extra phase lag, in degrees, the loop can tolerate before it goes unstable, measured at the gain crossover frequency",
+            "k_def": "The steady-state gain of the process",
             "tau_def": "The frequency where the magnitude is 0 decibels",
         },
-        label="Q3. What is the gain margin?",
+        label="Question 3. What is the gain margin?",
     )
     q4 = mo.ui.radio(
         options={
             "stable": "Stable — both margins are positive",
-            "unstable": "Unstable — a negative margin is fine",
-            "marginal": "Always marginally stable",
-            "unknown": "Margins tell you nothing about stability",
+            "unstable": "Unstable — a loop is only stable when both of its margins are negative",
+            "marginal": "Marginally stable — positive margins mean the loop sits exactly on the edge of instability",
+            "unknown": "Impossible to say — gain margin and phase margin say nothing about stability",
         },
-        label="Q4. A loop has a gain margin of 8 decibels and a phase margin of 45 degrees. How would you describe it?",
+        label="Question 4. A loop has a gain margin of 8 decibels and a phase margin of 45 degrees. How would you describe it?",
     )
     return (
         den_text,
@@ -350,7 +350,7 @@ def _(q1, q2, q3, q4):
     else:
         quiz_feedback = (
             f"**Score so far: {_score} / {_done} answered** ({_score} / 4 total)\n\n"
-            "- Question 1: Phase margin = 180 degrees + the phase at the gain crossover frequency = 180 − 120 = **60 degrees**.\n"
+            "- Question 1: Phase margin = 180 degrees + the phase at the gain crossover frequency = 180 degrees + (minus 120 degrees) = **60 degrees**.\n"
             "- Question 2: Dead time adds phase lag and changes magnitude **not at all**, so the phase margin falls.\n"
             "- Question 3: The gain margin is read at the phase crossover frequency: how much gain, in decibels, can be added before instability.\n"
             "- Question 4: A gain margin of 8 decibels and a phase margin of 45 degrees are both positive and meet the usual rules of thumb — **stable and reasonably robust**."
