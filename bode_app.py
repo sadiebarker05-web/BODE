@@ -160,28 +160,28 @@ def _(mo):
     )
     q2 = mo.ui.radio(
         options={
-            "pm_up": "Phase margin increases",
-            "pm_down": "Phase margin decreases",
-            "mag_down": "Magnitude decreases, and the phase is unchanged",
-            "nothing": "Nothing changes",
+            "Phase margin increases": "pm_up",
+            "Phase margin decreases": "pm_down",
+            "Magnitude decreases, and the phase is unchanged": "mag_down",
+            "Nothing changes": "nothing",
         },
         label="Question 2. You increase the dead time in a first-order plus dead time process. What happens?",
     )
     q3 = mo.ui.radio(
         options={
-            "gm_def": "How much the gain can increase, in decibels, before the loop goes unstable, measured at the phase crossover frequency",
-            "pm_def": "How much extra phase lag, in degrees, the loop can tolerate before it goes unstable, measured at the gain crossover frequency",
-            "k_def": "The steady-state gain of the process",
-            "tau_def": "The frequency where the magnitude is 0 decibels",
+            "How much the gain can increase, in decibels, before the loop goes unstable, measured at the phase crossover frequency": "gm_def",
+            "How much extra phase lag, in degrees, the loop can tolerate before it goes unstable, measured at the gain crossover frequency": "pm_def",
+            "The steady-state gain of the process": "k_def",
+            "The frequency where the magnitude is 0 decibels": "tau_def",
         },
         label="Question 3. What is the gain margin?",
     )
     q4 = mo.ui.radio(
         options={
-            "stable": "Stable — both margins are positive",
-            "unstable": "Unstable — a loop is only stable when both of its margins are negative",
-            "marginal": "Marginally stable — positive margins mean the loop sits exactly on the edge of instability",
-            "unknown": "Impossible to say — gain margin and phase margin say nothing about stability",
+            "Stable — both margins are positive": "stable",
+            "Unstable — a loop is only stable when both of its margins are negative": "unstable",
+            "Marginally stable — positive margins mean the loop sits exactly on the edge of instability": "marginal",
+            "Impossible to say — gain margin and phase margin say nothing about stability": "unknown",
         },
         label="Question 4. A loop has a gain margin of 8 decibels and a phase margin of 45 degrees. How would you describe it?",
     )
