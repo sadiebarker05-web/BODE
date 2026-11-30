@@ -151,12 +151,12 @@ def _(mo):
 
     q1 = mo.ui.radio(
         options={
-            "60°": "60°",
-            "120°": "120°",
-            "-60°": "-60°",
-            "0°": "0°",
+            "60 degrees": "60 degrees",
+            "120 degrees": "120 degrees",
+            "-60 degrees": "-60 degrees",
+            "0 degrees": "0 degrees",
         },
-        label="Q1. At the gain crossover frequency the phase is −120°. What is the phase margin?",
+        label="Q1. At the gain crossover frequency the phase is minus 120 degrees. What is the phase margin?",
     )
     q2 = mo.ui.radio(
         options={
@@ -165,14 +165,14 @@ def _(mo):
             "mag_down": "Magnitude decreases, phase is unchanged",
             "nothing": "Nothing changes",
         },
-        label="Q2. You increase the dead time θ in a FOPDT process. What happens?",
+        label="Q2. You increase the dead time in a first-order plus dead time process. What happens?",
     )
     q3 = mo.ui.radio(
         options={
-            "gm_def": "How much the gain can increase (in dB) before the loop goes unstable, measured at ω_pc",
+            "gm_def": "How much the gain can increase, in decibels, before the loop goes unstable, measured at the phase crossover frequency",
             "pm_def": "That is the phase margin, not the gain margin",
-            "k_def": "The steady-state gain K",
-            "tau_def": "The frequency where magnitude is 0 dB",
+            "k_def": "The steady-state gain",
+            "tau_def": "The frequency where the magnitude is 0 decibels",
         },
         label="Q3. What is the gain margin?",
     )
@@ -183,7 +183,7 @@ def _(mo):
             "marginal": "Always marginally stable",
             "unknown": "Margins tell you nothing about stability",
         },
-        label="Q4. A loop has GM = 8 dB and PM = 45°. How would you describe it?",
+        label="Q4. A loop has a gain margin of 8 decibels and a phase margin of 45 degrees. How would you describe it?",
     )
     return (
         den_text,
@@ -270,7 +270,7 @@ def _(
         return "— (no crossover)" if val is None else f"{val:.2f} {unit}"
 
     metrics_md = (
-        "### 📊 Live stability margins\n\n"
+        "## 📊 Live stability margins\n\n"
         "| Quantity | Symbol | Value |\n"
         "|---|---|---|\n"
         f"| Gain crossover frequency | ω_gc | {fmt(w_gc, 'rad/s')} |\n"
@@ -341,7 +341,7 @@ def _(mag_db, make_bode_fig, phase_deg, preset, w, w_gc, w_pc):
 
 @app.cell
 def _(q1, q2, q3, q4):
-    _answers = {"q1": "60°", "q2": "pm_down", "q3": "gm_def", "q4": "stable"}
+    _answers = {"q1": "60 degrees", "q2": "pm_down", "q3": "gm_def", "q4": "stable"}
     _given = {"q1": q1.value, "q2": q2.value, "q3": q3.value, "q4": q4.value}
     _score = sum(1 for _k in _answers if _given[_k] == _answers[_k])
     _done = sum(1 for _v in _given.values() if _v is not None)
@@ -350,10 +350,10 @@ def _(q1, q2, q3, q4):
     else:
         quiz_feedback = (
             f"**Score so far: {_score} / {_done} answered** ({_score} / 4 total)\n\n"
-            "- Q1: PM = 180° + phase at ω_gc = 180° − 120° = **60°**.\n"
-            "- Q2: Dead time adds phase lag (−θ·ω) and changes magnitude **not at all**, so PM falls.\n"
-            "- Q3: GM is read at ω_pc: how much gain (dB) can be added before instability.\n"
-            "- Q4: GM = 8 dB and PM = 45° are both positive and meet the usual rules of thumb — **stable and reasonably robust**."
+            "- Question 1: Phase margin = 180 degrees + the phase at the gain crossover frequency = 180 − 120 = **60 degrees**.\n"
+            "- Question 2: Dead time adds phase lag and changes magnitude **not at all**, so the phase margin falls.\n"
+            "- Question 3: The gain margin is read at the phase crossover frequency: how much gain, in decibels, can be added before instability.\n"
+            "- Question 4: A gain margin of 8 decibels and a phase margin of 45 degrees are both positive and meet the usual rules of thumb — **stable and reasonably robust**."
         )
     return (quiz_feedback,)
 
@@ -381,12 +381,12 @@ def _(
 ):
     intro = mo.md(
         r"""
-        <div style="background:linear-gradient(90deg,#EC4899,#A855F7);padding:18px 22px;border-radius:14px;color:white">
-        <h1 style="color:white;margin:0">💜 Bode Plots, Gain Margin &amp; Phase Margin</h1>
-        <p style="color:white;margin:6px 0 0 0">Process Dynamics &amp; Control — frequency response, made interactive</p>
+        <div style="background:linear-gradient(90deg,#EC4899,#A855F7);padding:26px 28px;border-radius:14px;color:white">
+        <h1 style="color:white;margin:0;font-size:2.6em;font-weight:900;line-height:1.15">Bode Plots, Gain Margin &amp; Phase Margin</h1>
+        <p style="color:white;margin:8px 0 0 0;font-size:1.25em">Process Dynamics &amp; Control — frequency response, made interactive</p>
         </div>
 
-        ## What is a Bode plot?
+        # What is a Bode plot?
 
         A **Bode plot** shows how a process responds to a sinusoidal input at every
         frequency $\omega$ (rad/s). It is the frequency response of the transfer
@@ -401,14 +401,14 @@ def _(
         - **Phase plot** — $\angle G(j\omega)$ in **degrees (°)** vs. $\omega$ (rad/s).
           It tells you how much the output lags the input. Lags grow with time constants and dead time.
 
-        ### Why process engineers care
+        ## Why process engineers care
 
         Put a controller around the process and the loop can go unstable if, at some
         frequency, the signal comes back **in phase** ($\angle = -180°$) with
         **gain $\geq 1$ (0 dB)**. Bode plots let you see how close you are to that
         edge — that distance is exactly what the stability margins measure.
 
-        ### The four numbers that matter
+        ## The four numbers that matter
 
         | Quantity | Symbol | Definition |
         |---|---|---|
@@ -421,7 +421,7 @@ def _(
         Negative margins mean the closed loop is unstable. The pink shading on the
         plots below marks the danger zones: magnitude above 0 dB, and phase below $-180°$.
 
-        ### Reading the shape
+        ## Reading the shape
 
         - A first-order lag $K/(\tau s+1)$ is flat at $20\log_{10}K$ dB, then rolls off at
           **−20 dB/decade** past the corner frequency $\omega = 1/\tau$ rad/s; its phase goes $0° \to -90°$.
@@ -456,7 +456,7 @@ def _(
 
     concepts = mo.md(
         r"""
-        ## 🔗 Code ↔ Concepts: how the Python *is* the theory
+        # 🔗 Code ↔ Concepts: how the Python *is* the theory
 
         Every line that computes something on Tab 1 is one formula from class.
         Read them side by side:
@@ -490,7 +490,11 @@ def _(
     tab1 = mo.vstack(
         [
             intro,
-            mo.md("## 📈 Annotated example (static diagram)"),
+            mo.md(
+                "<div style='background:linear-gradient(90deg,#EC4899,#A855F7);color:white;"
+                "padding:12px 18px;border-radius:10px;font-size:1.6em;font-weight:900;"
+                "margin:20px 0 10px 0'>📈 Annotated example (static diagram)</div>"
+            ),
             static_fig,
             mo.md(
                 "Above: the pink band is magnitude above 0 dB, the lower band is phase below −180° — "
@@ -499,7 +503,7 @@ def _(
             fig_dt,
             mo.md(
                 """
-                ## 🎛️ Interactive explorer — try it live
+                <div style='background:linear-gradient(90deg,#EC4899,#A855F7);color:white;padding:12px 18px;border-radius:10px;font-size:1.6em;font-weight:900;margin:20px 0 10px 0'>🎛️ Interactive explorer — try it live</div>
 
                 Pick a process model (or enter your own transfer function), move the
                 sliders, and watch the Bode plot, the crossovers, and the margins
@@ -518,7 +522,7 @@ def _(
                 """
                 ---
 
-                ## ✏️ Practice quiz
+                <div style='background:linear-gradient(90deg,#EC4899,#A855F7);color:white;padding:12px 18px;border-radius:10px;font-size:1.6em;font-weight:900;margin:20px 0 10px 0'>✏️ Practice quiz</div>
 
                 Test yourself — feedback and your score update as you answer.
                 """
@@ -534,7 +538,7 @@ def _(
     tab2 = mo.vstack(
         [
             mo.md(
-                "## 💻 Code\n\nThis is the Python backing every plot and number on Tab 1 "
+                "# 💻 Code\n\nThis is the Python backing every plot and number on Tab 1 "
                 "(the full, runnable source is `bode_app.py` in the GitHub repo)."
             ),
             mo.ui.code_editor(value=code_text, language="python", disabled=True),
