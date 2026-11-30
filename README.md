@@ -14,7 +14,14 @@ Bode plots, gain margin (GM), phase margin (PM), and crossover frequencies
 3. **Code ↔ Concepts** — a side-by-side map from each formula
    (e.g. $PM = 180° + \angle G(j\omega_{gc})$) to the exact code that computes it.
 
-## Run it
+## Live website (GitHub Pages)
+One-time setup: in this repo go to **Settings → Pages → Build and deployment**
+and set **Source: GitHub Actions**. After that, every push to `main` rebuilds
+and publishes the site automatically (see `.github/workflows/pages.yml`) at:
+
+**https://sadiebarker05-web.github.io/BODE/**
+
+## Run it locally
 ```bash
 pip install -r requirements.txt
 marimo run bode_app.py
